@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Voyage Within — An Interactive Story</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div id="loader">
+    <div class="loader-inner">
+      <svg class="loader-orbit" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <circle class="orbit-ring" cx="60" cy="60" r="50" />
+        <circle class="orbit-dot" cx="110" cy="60" r="6" />
+      </svg>
+      <p class="loader-text">Preparing your voyage<span class="dots"></span></p>
+    </div>
+  </div>
+
+  
+  <div id="cursor"></div>
+  <div id="cursor-trail"></div>
+
+  
+  <nav id="nav">
+    <div class="nav-logo">VOYAGE</div>
+    <ul class="nav-links">
+      <li><a href="#hero" data-section="0">Origin</a></li>
+      <li><a href="#intro" data-section="1">Awakening</a></li>
+      <li><a href="#exploration" data-section="2">Drift</a></li>
+      <li><a href="#insight" data-section="3">Signal</a></li>
+      <li><a href="#conclusion" data-section="4">Return</a></li>
+    </ul>
+    <div class="nav-progress">
+      <div id="nav-progress-bar"></div>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#hero" class="mobile-link">Origin</a></li>
+      <li><a href="#intro" class="mobile-link">Awakening</a></li>
+      <li><a href="#exploration" class="mobile-link">Drift</a></li>
+      <li><a href="#insight" class="mobile-link">Signal</a></li>
+      <li><a href="#conclusion" class="mobile-link">Return</a></li>
+    </ul>
+  </div>
+
+
+  <section id="hero" class="section section--hero">
+    <canvas id="starfield"></canvas>
+    <div class="hero-content">
+      <p class="hero-eyebrow reveal-up">A Journey Through Space & Self</p>
+      <h1 class="hero-title">
+        <span class="title-line reveal-up delay-1">The</span>
+        <span class="title-line title-line--italic reveal-up delay-2">Voyage</span>
+        <span class="title-line reveal-up delay-3">Within</span>
+      </h1>
+      <p class="hero-sub reveal-up delay-4">Scroll to begin your journey across 93 billion light-years of inner cosmos</p>
+      <div class="hero-cta reveal-up delay-5">
+        <button class="btn-begin" id="beginBtn">Begin Voyage</button>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+    
+    <div class="parallax-orb orb-1" data-speed="0.3"></div>
+    <div class="parallax-orb orb-2" data-speed="0.5"></div>
+    <div class="parallax-orb orb-3" data-speed="0.2"></div>
+  </section>
+
+  <section id="intro" class="section section--intro">
+    <div class="section-bg-text">02</div>
+    <div class="container">
+      <div class="intro-grid">
+        <div class="intro-text">
+          <span class="section-label scroll-reveal">Chapter I — Awakening</span>
+          <h2 class="section-title scroll-reveal">Every voyage<br><em>begins with</em><br>a question.</h2>
+          <p class="body-text scroll-reveal">You are not a drop in the ocean. You are the entire ocean in a drop. The universe folded itself into consciousness — into you — so it could wonder about itself.</p>
+          <p class="body-text scroll-reveal">Fourteen billion years of cosmic evolution crystallized into this single moment: you, reading these words, feeling the weight of infinite possibility.</p>
+          <div class="intro-stat scroll-reveal">
+            <div class="stat-item">
+              <span class="stat-number" data-target="93">0</span>
+              <span class="stat-unit">billion</span>
+              <span class="stat-label">light-years wide</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" data-target="2">0</span>
+              <span class="stat-unit">trillion</span>
+              <span class="stat-label">galaxies discovered</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" data-target="7">0</span>
+              <span class="stat-unit">octillion</span>
+              <span class="stat-label">stars estimated</span>
+            </div>
+          </div>
+        </div>
+        <div class="intro-visual scroll-reveal">
+          <div class="planet-container">
+            <div class="planet">
+              <div class="planet-ring"></div>
+              <div class="planet-surface"></div>
+              <div class="planet-glow"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="exploration" class="section section--exploration">
+    <div class="section-bg-text">03</div>
+    <div class="container">
+      <span class="section-label scroll-reveal">Chapter II — Drift</span>
+      <h2 class="section-title section-title--center scroll-reveal">Choose your<br><em>path through</em> the cosmos</h2>
+      <p class="body-text body-text--center scroll-reveal">Each constellation holds a story. Each story holds a truth. Hover to explore.</p>
+
+      <div class="cards-grid scroll-reveal">
+        <div class="story-card" data-card="nebula">
+          <div class="card-glow"></div>
+          <div class="card-icon">
+            <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="30" cy="30" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="30" cy="30" r="20" fill="none" stroke="currentColor" stroke-width="0.5" stroke-dasharray="4 3"/>
+              <circle cx="30" cy="10" r="3" fill="currentColor" opacity="0.8"/>
+              <circle cx="50" cy="30" r="2" fill="currentColor" opacity="0.6"/>
+              <circle cx="30" cy="50" r="2.5" fill="currentColor" opacity="0.7"/>
+              <circle cx="10" cy="30" r="2" fill="currentColor" opacity="0.5"/>
+            </svg>
+          </div>
+          <h3 class="card-title">Nebulae</h3>
+          <p class="card-text">Stellar nurseries where stars are born from clouds of gas and dust over millions of years.</p>
+          <div class="card-tag">Formation</div>
+          <div class="card-arrow">→</div>
+        </div>
+
+        
+        <div class="story-card story-card--featured" data-card="blackhole">
+          <div class="card-glow"></div>
+          <div class="card-icon">
+            <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="30" cy="30" r="8" fill="currentColor" opacity="0.9"/>
+              <ellipse cx="30" cy="30" rx="22" ry="8" fill="none" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+              <ellipse cx="30" cy="30" rx="28" ry="4" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>
+            </svg>
+          </div>
+          <h3 class="card-title">Black Holes</h3>
+          <p class="card-text">Regions where gravity is so intense that nothing — not even light — can escape their pull.</p>
+          <div class="card-tag">Mystery</div>
+          <div class="card-arrow">→</div>
+        </div>
+
+       
+        <div class="story-card" data-card="pulsar">
+          <div class="card-glow"></div>
+          <div class="card-icon">
+            <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="30" cy="30" r="6" fill="currentColor"/>
+              <line x1="30" y1="4" x2="30" y2="16" stroke="currentColor" stroke-width="2"/>
+              <line x1="30" y1="44" x2="30" y2="56" stroke="currentColor" stroke-width="2"/>
+              <line x1="4" y1="30" x2="16" y2="30" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+              <line x1="44" y1="30" x2="56" y2="30" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+              <circle cx="30" cy="30" r="16" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>
+            </svg>
+          </div>
+          <h3 class="card-title">Pulsars</h3>
+          <p class="card-text">Rapidly rotating neutron stars emitting beams of electromagnetic radiation like cosmic lighthouses.</p>
+          <div class="card-tag">Rhythm</div>
+          <div class="card-arrow">→</div>
+        </div>
+
+     
+        <div class="story-card" data-card="wormhole">
+          <div class="card-glow"></div>
+          <div class="card-icon">
+            <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 30 Q20 10 30 30 Q40 50 50 30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="10" cy="30" r="5" fill="none" stroke="currentColor" stroke-width="1"/>
+              <circle cx="50" cy="30" r="5" fill="none" stroke="currentColor" stroke-width="1"/>
+              <path d="M10 30 Q20 50 30 30 Q40 10 50 30" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.4"/>
+            </svg>
+          </div>
+          <h3 class="card-title">Wormholes</h3>
+          <p class="card-text">Hypothetical tunnels through spacetime that could connect two distant points in the universe.</p>
+          <div class="card-tag">Theory</div>
+          <div class="card-arrow">→</div>
+        </div>
+
+        <div class="story-card" data-card="quasar">
+          <div class="card-glow"></div>
+          <div class="card-icon">
+            <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="30" cy="30" r="4" fill="currentColor"/>
+              <circle cx="30" cy="30" r="10" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.5"/>
+              <circle cx="30" cy="30" r="18" fill="none" stroke="currentColor" stroke-width="0.3" opacity="0.3"/>
+              <line x1="8" y1="8" x2="22" y2="22" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+              <line x1="38" y1="38" x2="52" y2="52" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+              <line x1="52" y1="8" x2="38" y2="22" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>
+            </svg>
+          </div>
+          <h3 class="card-title">Quasars</h3>
+          <p class="card-text">The brightest and most energetic objects known, powered by supermassive black holes consuming matter.</p>
+          <div class="card-tag">Energy</div>
+          <div class="card-arrow">→</div>
+        </div>
+
+        <div class="story-card" data-card="darkmatter">
+          <div class="card-glow"></div>
+          <div class="card-icon">
+            <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="3" fill="currentColor" opacity="0.3"/>
+              <circle cx="40" cy="15" r="2" fill="currentColor" opacity="0.2"/>
+              <circle cx="45" cy="40" r="4" fill="currentColor" opacity="0.25"/>
+              <circle cx="15" cy="42" r="2.5" fill="currentColor" opacity="0.2"/>
+              <circle cx="30" cy="30" r="2" fill="currentColor" opacity="0.4"/>
+              <path d="M20 20 L30 30 L40 15 M30 30 L45 40 M30 30 L15 42" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+            </svg>
+          </div>
+          <h3 class="card-title">Dark Matter</h3>
+          <p class="card-text">The invisible scaffolding of the cosmos — 27% of the universe is made of matter we cannot directly observe.</p>
+          <div class="card-tag">Unknown</div>
+          <div class="card-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="cardModal" class="card-modal">
+      <div class="modal-inner">
+        <button class="modal-close" id="modalClose">✕</button>
+        <h3 id="modalTitle" class="modal-title"></h3>
+        <p id="modalBody" class="modal-body"></p>
+        <div class="modal-fact">
+          <span class="fact-label">Fast Fact</span>
+          <p id="modalFact"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="insight" class="section section--insight">
+    <div class="section-bg-text">04</div>
+    <div class="container">
+      <span class="section-label scroll-reveal">Chapter III — Signal</span>
+      <div class="insight-layout">
+        <div class="insight-left">
+          <h2 class="section-title scroll-reveal">We are<br>made of<br><em>stardust.</em></h2>
+          <p class="body-text scroll-reveal">The iron in your blood was forged in supernovae. The calcium in your bones was born in stars that died before our sun existed. You are not separate from the universe — you are the universe experiencing itself.</p>
+          <div class="quote-block scroll-reveal">
+            <blockquote>"The cosmos is within us. We are made of star-stuff. We are a way for the universe to know itself."</blockquote>
+            <cite>— Carl Sagan</cite>
+          </div>
+        </div>
+        <div class="insight-right scroll-reveal">
+
+          <div class="timeline" id="timeline">
+            <div class="timeline-line">
+              <div class="timeline-fill" id="timelineFill"></div>
+            </div>
+            <div class="timeline-item active" data-index="0">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <span class="tl-time">13.8B years ago</span>
+                <h4 class="tl-title">The Big Bang</h4>
+                <p class="tl-text">All matter, energy, space, and time erupted from a single point of infinite density.</p>
+              </div>
+            </div>
+            <div class="timeline-item" data-index="1">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <span class="tl-time">4.6B years ago</span>
+                <h4 class="tl-title">Our Sun is Born</h4>
+                <p class="tl-text">A cloud of gas and dust collapsed under gravity, igniting nuclear fusion at its core.</p>
+              </div>
+            </div>
+            <div class="timeline-item" data-index="2">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <span class="tl-time">3.8B years ago</span>
+                <h4 class="tl-title">First Life on Earth</h4>
+                <p class="tl-text">Simple single-celled organisms emerged in the ancient oceans, beginning the chain that leads to you.</p>
+              </div>
+            </div>
+            <div class="timeline-item" data-index="3">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <span class="tl-time">200,000 years ago</span>
+                <h4 class="tl-title">Homo Sapiens</h4>
+                <p class="tl-text">Anatomically modern humans evolved — the first beings to look up and ask "why?"</p>
+              </div>
+            </div>
+            <div class="timeline-item" data-index="4">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <span class="tl-time">Now</span>
+                <h4 class="tl-title">You</h4>
+                <p class="tl-text">13.8 billion years of cosmic history culminating in this exact moment of awareness.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="conclusion" class="section section--conclusion">
+    <canvas id="finalCanvas"></canvas>
+    <div class="section-bg-text">05</div>
+    <div class="container">
+      <span class="section-label scroll-reveal">Chapter IV — Return</span>
+      <div class="conclusion-content">
+        <h2 class="conclusion-title scroll-reveal">
+          The voyage<br>never truly<br><em>ends.</em>
+        </h2>
+        <p class="body-text scroll-reveal">You have traveled across 93 billion light-years — and arrived back at yourself. The universe is not out there to be discovered. It is in here, waiting to be remembered.</p>
+        <p class="body-text scroll-reveal">Every star you see is a sun. Every galaxy a story. And every story, a mirror.</p>
+
+        <div class="perspective-toggle scroll-reveal" id="perspectiveToggle">
+          <div class="toggle-label">Your perspective:</div>
+          <div class="toggle-options">
+            <button class="toggle-btn active" data-view="cosmic">Cosmic</button>
+            <button class="toggle-btn" data-view="human">Human</button>
+          </div>
+          <div class="toggle-quote" id="toggleQuote">
+            <p>From 14 billion light-years away, Earth is a pale blue dot — a mote of dust suspended in a sunbeam.</p>
+          </div>
+        </div>
+
+        <div class="conclusion-cta scroll-reveal">
+          <a href="#hero" class="btn-restart">
+            <span class="btn-text">Begin Again</span>
+            <span class="btn-icon">↺</span>
+          </a>
+          <a href="#" class="btn-share" id="shareBtn">
+            <span class="btn-text">Share This Journey</span>
+            <span class="btn-icon">↗</span>
+          </a>
+        </div>
+
+        <div class="share-toast" id="shareToast">Link copied to clipboard ✓</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">VOYAGE</div>
+      <p class="footer-text">An interactive story about the cosmos & consciousness.<br>Built for the Frontend Hackathon 2025.</p>
+      <p class="footer-credit">Crafted with HTML · CSS · JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
